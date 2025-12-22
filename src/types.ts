@@ -3,9 +3,17 @@ export interface Rating {
 }
 
 export interface Product {
-//TODO
+  id: number;
+  title: string;
+  price: number;
+  description: string;
+  category: string;
+  image: string;
+  rating: { rate: number; count: number };
+
 }
 
 export interface Category {
-//TODO
+    id: string;
+    name: string;
 }
