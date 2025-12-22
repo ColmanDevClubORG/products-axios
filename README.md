@@ -31,8 +31,6 @@ Complete the `useEffect` hook to fetch a single product:
 
 // API endpoint: `https://fakestoreapi.com/products/${productId}`
 
-
-
 ---
 
 ## ✅ Checklist
