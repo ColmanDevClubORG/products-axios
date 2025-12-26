@@ -1,22 +1,19 @@
 import React from 'react';
-import { Product } from '../../types';
+import {Product} from '../../types';
 
-interface CardProps {
-}
-
-const Card: React.FC<CardProps> = () => {
+const Card: React.FC<Product> = ({category,description,id,image,price,title,rating:{rate,count}}) => {
 
   return (
-    <div className='product scale-effect'>
+    <div className='product scale-effect' key={id}>
       <div className='product-image'>
-        <img />
+        <img src={image} alt={title} />
       </div>
       <div className='product-info'>
-        <h2 className='product-title'></h2>
+        <h2 className='product-title'>{title}</h2>
         <div className='product-brief'>
-          <p><strong>Price: </strong></p>
-          <p><strong>Rating: </strong></p>
-          <p><strong>Category: </strong></p>
+          <p><strong>Price: </strong>{price}</p>
+          <p><strong>Rating: </strong>{rate}</p>
+          <p><strong>Category: </strong>{category}</p>
         </div>
       </div>
     </div>
