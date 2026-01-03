@@ -7,6 +7,7 @@ import DropDownFilter from '../components/filters/DropDownFilter';
 import Loading from '../components/ui-elements/Loading';
 import Card from '../components/product-components/Card';
 import { Product } from '../types';
+import { lookupService } from 'node:dns';
 
 const Home: React.FC = () => {
   const [allProducts, setAllProducts] = useState<Product[]>([]);
@@ -16,16 +17,30 @@ const Home: React.FC = () => {
   const [loading, setLoading] = useState<boolean>(true);
   const [error, setError] = useState<string | null>(null);
 
-//TODO - useEffect + axios
-
+useEffect(() => {
+  const api = async () => {
+    try{
+      const response = await axios.get('https://fakestoreapi.com/products');
+      setProducts(response.data);
+      setAllProducts(response.data);
+    } catch (error: any){
+      setError(error.message);
+    } finally {
+      setLoading(false);
+    }
+  }
+  api();
+},[])
   const showFilterByCategory = () => {
     setIsDropdownOpen(!isDropdownOpen);
   };
 
-  // TODO - filter products by category - BONUS
   const filterByCategory = (category: string) => {
     setSelectedCategory(category);
-    //TODO - filter products by category
+    if(category === 'All')
+      setProducts(allProducts);
+    else
+      setProducts(allProducts.filter(product =>  product.category === category))
   };
 
   if (loading) {
@@ -57,7 +72,9 @@ const Home: React.FC = () => {
         <div className='container'>
           <section>
             <div className='products-grid' id='products-list'>
-              {/* TODO - map products */}
+              {products.map((product) => {
+                return <Card product = {product} key={product.id}/>
+              })}
             </div>
           </section>
         </div>
