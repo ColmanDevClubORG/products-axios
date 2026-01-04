@@ -21,7 +21,7 @@ const Navbar: React.FC = () => {
       <div className="container flex flex-jc-sb flex-ai-c">
         <div className="logo">
           <a href="/">
-            <h1>Products</h1>
+            <h1>Products-axios</h1>
           </a>
         </div>
         <Button

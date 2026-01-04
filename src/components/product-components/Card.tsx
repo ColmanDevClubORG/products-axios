@@ -1,10 +1,12 @@
 import React from 'react';
 import {Product} from '../../types';
+import { Navigate, useNavigate } from 'react-router-dom';
 
 const Card: React.FC<Product> = ({category,description,id,image,price,title,rating:{rate,count}}) => {
+  const navigate = useNavigate();
 
   return (
-    <div className='product scale-effect' key={id}>
+    <div className='product scale-effect' onClick={() => navigate(`/products/${id}`)} key={id}>
       <div className='product-image'>
         <img src={image} alt={title} />
       </div>
