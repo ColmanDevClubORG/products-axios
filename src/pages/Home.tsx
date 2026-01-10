@@ -17,6 +17,23 @@ const Home: React.FC = () => {
   const [error, setError] = useState<string | null>(null);
 
 //TODO - useEffect + axios
+  useEffect(() => {
+    async function load(){
+      try {
+        setLoading(true);
+        setError(null);
+
+        const res = await axios.get('https://fakestoreapi.com/products');
+     setAllProducts(res.data);
+      setProducts(res.data);
+      } catch (err: any){
+        setError("failed") 
+      }
+      finally{ setLoading(false);}
+    }
+    load();
+  },[])
+
 
   const showFilterByCategory = () => {
     setIsDropdownOpen(!isDropdownOpen);
@@ -25,6 +42,18 @@ const Home: React.FC = () => {
   // TODO - filter products by category - BONUS
   const filterByCategory = (category: string) => {
     setSelectedCategory(category);
+
+    if(category === "All")
+    {
+      setProducts(allProducts);
+      return;
+    }
+
+    const filtered = allProducts.filter(
+    (product) => product.category === category
+  );
+
+  setProducts(filtered);
     //TODO - filter products by category
   };
 
@@ -57,7 +86,12 @@ const Home: React.FC = () => {
         <div className='container'>
           <section>
             <div className='products-grid' id='products-list'>
-              {/* TODO - map products */}
+              {products.map((product) => (<Card key={product.id} 
+              image={product.image} 
+              title={product.title} 
+              price={product.price} 
+              rating={product.price} 
+              category={product.category.category}/>))}
             </div>
           </section>
         </div>
